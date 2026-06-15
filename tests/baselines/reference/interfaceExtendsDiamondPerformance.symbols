@@ -1,0 +1,458 @@
+//// [tests/cases/compiler/interfaceExtendsDiamondPerformance.ts] ////
+
+=== interfaceExtendsDiamondPerformance.ts ===
+// This diamond-shaped interface graph used to repeatedly revisit the same base types.
+
+interface I0 {
+>I0 : Symbol(I0, Decl(interfaceExtendsDiamondPerformance.ts, 0, 0))
+
+    p0_0: number;
+>p0_0 : Symbol(I0.p0_0, Decl(interfaceExtendsDiamondPerformance.ts, 2, 14))
+}
+
+interface I1 extends I0 {
+>I1 : Symbol(I1, Decl(interfaceExtendsDiamondPerformance.ts, 4, 1))
+>I0 : Symbol(I0, Decl(interfaceExtendsDiamondPerformance.ts, 0, 0))
+
+    p1_0: number;
+>p1_0 : Symbol(I1.p1_0, Decl(interfaceExtendsDiamondPerformance.ts, 6, 25))
+}
+
+interface I2 extends I1, I0 {
+>I2 : Symbol(I2, Decl(interfaceExtendsDiamondPerformance.ts, 8, 1))
+>I1 : Symbol(I1, Decl(interfaceExtendsDiamondPerformance.ts, 4, 1))
+>I0 : Symbol(I0, Decl(interfaceExtendsDiamondPerformance.ts, 0, 0))
+
+    p2_0: number;
+>p2_0 : Symbol(I2.p2_0, Decl(interfaceExtendsDiamondPerformance.ts, 10, 29))
+}
+
+interface I3 extends I2, I1, I0 {
+>I3 : Symbol(I3, Decl(interfaceExtendsDiamondPerformance.ts, 12, 1))
+>I2 : Symbol(I2, Decl(interfaceExtendsDiamondPerformance.ts, 8, 1))
+>I1 : Symbol(I1, Decl(interfaceExtendsDiamondPerformance.ts, 4, 1))
+>I0 : Symbol(I0, Decl(interfaceExtendsDiamondPerformance.ts, 0, 0))
+
+    p3_0: number;
+>p3_0 : Symbol(I3.p3_0, Decl(interfaceExtendsDiamondPerformance.ts, 14, 33))
+}
+
+interface I4 extends I3, I2, I1, I0 {
+>I4 : Symbol(I4, Decl(interfaceExtendsDiamondPerformance.ts, 16, 1))
+>I3 : Symbol(I3, Decl(interfaceExtendsDiamondPerformance.ts, 12, 1))
+>I2 : Symbol(I2, Decl(interfaceExtendsDiamondPerformance.ts, 8, 1))
+>I1 : Symbol(I1, Decl(interfaceExtendsDiamondPerformance.ts, 4, 1))
+>I0 : Symbol(I0, Decl(interfaceExtendsDiamondPerformance.ts, 0, 0))
+
+    p4_0: number;
+>p4_0 : Symbol(I4.p4_0, Decl(interfaceExtendsDiamondPerformance.ts, 18, 37))
+}
+
+interface I5 extends I4, I3, I2, I1, I0 {
+>I5 : Symbol(I5, Decl(interfaceExtendsDiamondPerformance.ts, 20, 1))
+>I4 : Symbol(I4, Decl(interfaceExtendsDiamondPerformance.ts, 16, 1))
+>I3 : Symbol(I3, Decl(interfaceExtendsDiamondPerformance.ts, 12, 1))
+>I2 : Symbol(I2, Decl(interfaceExtendsDiamondPerformance.ts, 8, 1))
+>I1 : Symbol(I1, Decl(interfaceExtendsDiamondPerformance.ts, 4, 1))
+>I0 : Symbol(I0, Decl(interfaceExtendsDiamondPerformance.ts, 0, 0))
+
+    p5_0: number;
+>p5_0 : Symbol(I5.p5_0, Decl(interfaceExtendsDiamondPerformance.ts, 22, 41))
+}
+
+interface I6 extends I5, I4, I3, I2, I1, I0 {
+>I6 : Symbol(I6, Decl(interfaceExtendsDiamondPerformance.ts, 24, 1))
+>I5 : Symbol(I5, Decl(interfaceExtendsDiamondPerformance.ts, 20, 1))
+>I4 : Symbol(I4, Decl(interfaceExtendsDiamondPerformance.ts, 16, 1))
+>I3 : Symbol(I3, Decl(interfaceExtendsDiamondPerformance.ts, 12, 1))
+>I2 : Symbol(I2, Decl(interfaceExtendsDiamondPerformance.ts, 8, 1))
+>I1 : Symbol(I1, Decl(interfaceExtendsDiamondPerformance.ts, 4, 1))
+>I0 : Symbol(I0, Decl(interfaceExtendsDiamondPerformance.ts, 0, 0))
+
+    p6_0: number;
+>p6_0 : Symbol(I6.p6_0, Decl(interfaceExtendsDiamondPerformance.ts, 26, 45))
+}
+
+interface I7 extends I6, I5, I4, I3, I2, I1, I0 {
+>I7 : Symbol(I7, Decl(interfaceExtendsDiamondPerformance.ts, 28, 1))
+>I6 : Symbol(I6, Decl(interfaceExtendsDiamondPerformance.ts, 24, 1))
+>I5 : Symbol(I5, Decl(interfaceExtendsDiamondPerformance.ts, 20, 1))
+>I4 : Symbol(I4, Decl(interfaceExtendsDiamondPerformance.ts, 16, 1))
+>I3 : Symbol(I3, Decl(interfaceExtendsDiamondPerformance.ts, 12, 1))
+>I2 : Symbol(I2, Decl(interfaceExtendsDiamondPerformance.ts, 8, 1))
+>I1 : Symbol(I1, Decl(interfaceExtendsDiamondPerformance.ts, 4, 1))
+>I0 : Symbol(I0, Decl(interfaceExtendsDiamondPerformance.ts, 0, 0))
+
+    p7_0: number;
+>p7_0 : Symbol(I7.p7_0, Decl(interfaceExtendsDiamondPerformance.ts, 30, 49))
+}
+
+interface I8 extends I7, I6, I5, I4, I3, I2, I1, I0 {
+>I8 : Symbol(I8, Decl(interfaceExtendsDiamondPerformance.ts, 32, 1))
+>I7 : Symbol(I7, Decl(interfaceExtendsDiamondPerformance.ts, 28, 1))
+>I6 : Symbol(I6, Decl(interfaceExtendsDiamondPerformance.ts, 24, 1))
+>I5 : Symbol(I5, Decl(interfaceExtendsDiamondPerformance.ts, 20, 1))
+>I4 : Symbol(I4, Decl(interfaceExtendsDiamondPerformance.ts, 16, 1))
+>I3 : Symbol(I3, Decl(interfaceExtendsDiamondPerformance.ts, 12, 1))
+>I2 : Symbol(I2, Decl(interfaceExtendsDiamondPerformance.ts, 8, 1))
+>I1 : Symbol(I1, Decl(interfaceExtendsDiamondPerformance.ts, 4, 1))
+>I0 : Symbol(I0, Decl(interfaceExtendsDiamondPerformance.ts, 0, 0))
+
+    p8_0: number;
+>p8_0 : Symbol(I8.p8_0, Decl(interfaceExtendsDiamondPerformance.ts, 34, 53))
+}
+
+interface I9 extends I8, I7, I6, I5, I4, I3, I2, I1 {
+>I9 : Symbol(I9, Decl(interfaceExtendsDiamondPerformance.ts, 36, 1))
+>I8 : Symbol(I8, Decl(interfaceExtendsDiamondPerformance.ts, 32, 1))
+>I7 : Symbol(I7, Decl(interfaceExtendsDiamondPerformance.ts, 28, 1))
+>I6 : Symbol(I6, Decl(interfaceExtendsDiamondPerformance.ts, 24, 1))
+>I5 : Symbol(I5, Decl(interfaceExtendsDiamondPerformance.ts, 20, 1))
+>I4 : Symbol(I4, Decl(interfaceExtendsDiamondPerformance.ts, 16, 1))
+>I3 : Symbol(I3, Decl(interfaceExtendsDiamondPerformance.ts, 12, 1))
+>I2 : Symbol(I2, Decl(interfaceExtendsDiamondPerformance.ts, 8, 1))
+>I1 : Symbol(I1, Decl(interfaceExtendsDiamondPerformance.ts, 4, 1))
+
+    p9_0: number;
+>p9_0 : Symbol(I9.p9_0, Decl(interfaceExtendsDiamondPerformance.ts, 38, 53))
+}
+
+interface I10 extends I9, I8, I7, I6, I5, I4, I3, I2 {
+>I10 : Symbol(I10, Decl(interfaceExtendsDiamondPerformance.ts, 40, 1))
+>I9 : Symbol(I9, Decl(interfaceExtendsDiamondPerformance.ts, 36, 1))
+>I8 : Symbol(I8, Decl(interfaceExtendsDiamondPerformance.ts, 32, 1))
+>I7 : Symbol(I7, Decl(interfaceExtendsDiamondPerformance.ts, 28, 1))
+>I6 : Symbol(I6, Decl(interfaceExtendsDiamondPerformance.ts, 24, 1))
+>I5 : Symbol(I5, Decl(interfaceExtendsDiamondPerformance.ts, 20, 1))
+>I4 : Symbol(I4, Decl(interfaceExtendsDiamondPerformance.ts, 16, 1))
+>I3 : Symbol(I3, Decl(interfaceExtendsDiamondPerformance.ts, 12, 1))
+>I2 : Symbol(I2, Decl(interfaceExtendsDiamondPerformance.ts, 8, 1))
+
+    p10_0: number;
+>p10_0 : Symbol(I10.p10_0, Decl(interfaceExtendsDiamondPerformance.ts, 42, 54))
+}
+
+interface I11 extends I10, I9, I8, I7, I6, I5, I4, I3 {
+>I11 : Symbol(I11, Decl(interfaceExtendsDiamondPerformance.ts, 44, 1))
+>I10 : Symbol(I10, Decl(interfaceExtendsDiamondPerformance.ts, 40, 1))
+>I9 : Symbol(I9, Decl(interfaceExtendsDiamondPerformance.ts, 36, 1))
+>I8 : Symbol(I8, Decl(interfaceExtendsDiamondPerformance.ts, 32, 1))
+>I7 : Symbol(I7, Decl(interfaceExtendsDiamondPerformance.ts, 28, 1))
+>I6 : Symbol(I6, Decl(interfaceExtendsDiamondPerformance.ts, 24, 1))
+>I5 : Symbol(I5, Decl(interfaceExtendsDiamondPerformance.ts, 20, 1))
+>I4 : Symbol(I4, Decl(interfaceExtendsDiamondPerformance.ts, 16, 1))
+>I3 : Symbol(I3, Decl(interfaceExtendsDiamondPerformance.ts, 12, 1))
+
+    p11_0: number;
+>p11_0 : Symbol(I11.p11_0, Decl(interfaceExtendsDiamondPerformance.ts, 46, 55))
+}
+
+interface I12 extends I11, I10, I9, I8, I7, I6, I5, I4 {
+>I12 : Symbol(I12, Decl(interfaceExtendsDiamondPerformance.ts, 48, 1))
+>I11 : Symbol(I11, Decl(interfaceExtendsDiamondPerformance.ts, 44, 1))
+>I10 : Symbol(I10, Decl(interfaceExtendsDiamondPerformance.ts, 40, 1))
+>I9 : Symbol(I9, Decl(interfaceExtendsDiamondPerformance.ts, 36, 1))
+>I8 : Symbol(I8, Decl(interfaceExtendsDiamondPerformance.ts, 32, 1))
+>I7 : Symbol(I7, Decl(interfaceExtendsDiamondPerformance.ts, 28, 1))
+>I6 : Symbol(I6, Decl(interfaceExtendsDiamondPerformance.ts, 24, 1))
+>I5 : Symbol(I5, Decl(interfaceExtendsDiamondPerformance.ts, 20, 1))
+>I4 : Symbol(I4, Decl(interfaceExtendsDiamondPerformance.ts, 16, 1))
+
+    p12_0: number;
+>p12_0 : Symbol(I12.p12_0, Decl(interfaceExtendsDiamondPerformance.ts, 50, 56))
+}
+
+interface I13 extends I12, I11, I10, I9, I8, I7, I6, I5 {
+>I13 : Symbol(I13, Decl(interfaceExtendsDiamondPerformance.ts, 52, 1))
+>I12 : Symbol(I12, Decl(interfaceExtendsDiamondPerformance.ts, 48, 1))
+>I11 : Symbol(I11, Decl(interfaceExtendsDiamondPerformance.ts, 44, 1))
+>I10 : Symbol(I10, Decl(interfaceExtendsDiamondPerformance.ts, 40, 1))
+>I9 : Symbol(I9, Decl(interfaceExtendsDiamondPerformance.ts, 36, 1))
+>I8 : Symbol(I8, Decl(interfaceExtendsDiamondPerformance.ts, 32, 1))
+>I7 : Symbol(I7, Decl(interfaceExtendsDiamondPerformance.ts, 28, 1))
+>I6 : Symbol(I6, Decl(interfaceExtendsDiamondPerformance.ts, 24, 1))
+>I5 : Symbol(I5, Decl(interfaceExtendsDiamondPerformance.ts, 20, 1))
+
+    p13_0: number;
+>p13_0 : Symbol(I13.p13_0, Decl(interfaceExtendsDiamondPerformance.ts, 54, 57))
+}
+
+interface I14 extends I13, I12, I11, I10, I9, I8, I7, I6 {
+>I14 : Symbol(I14, Decl(interfaceExtendsDiamondPerformance.ts, 56, 1))
+>I13 : Symbol(I13, Decl(interfaceExtendsDiamondPerformance.ts, 52, 1))
+>I12 : Symbol(I12, Decl(interfaceExtendsDiamondPerformance.ts, 48, 1))
+>I11 : Symbol(I11, Decl(interfaceExtendsDiamondPerformance.ts, 44, 1))
+>I10 : Symbol(I10, Decl(interfaceExtendsDiamondPerformance.ts, 40, 1))
+>I9 : Symbol(I9, Decl(interfaceExtendsDiamondPerformance.ts, 36, 1))
+>I8 : Symbol(I8, Decl(interfaceExtendsDiamondPerformance.ts, 32, 1))
+>I7 : Symbol(I7, Decl(interfaceExtendsDiamondPerformance.ts, 28, 1))
+>I6 : Symbol(I6, Decl(interfaceExtendsDiamondPerformance.ts, 24, 1))
+
+    p14_0: number;
+>p14_0 : Symbol(I14.p14_0, Decl(interfaceExtendsDiamondPerformance.ts, 58, 58))
+}
+
+interface I15 extends I14, I13, I12, I11, I10, I9, I8, I7 {
+>I15 : Symbol(I15, Decl(interfaceExtendsDiamondPerformance.ts, 60, 1))
+>I14 : Symbol(I14, Decl(interfaceExtendsDiamondPerformance.ts, 56, 1))
+>I13 : Symbol(I13, Decl(interfaceExtendsDiamondPerformance.ts, 52, 1))
+>I12 : Symbol(I12, Decl(interfaceExtendsDiamondPerformance.ts, 48, 1))
+>I11 : Symbol(I11, Decl(interfaceExtendsDiamondPerformance.ts, 44, 1))
+>I10 : Symbol(I10, Decl(interfaceExtendsDiamondPerformance.ts, 40, 1))
+>I9 : Symbol(I9, Decl(interfaceExtendsDiamondPerformance.ts, 36, 1))
+>I8 : Symbol(I8, Decl(interfaceExtendsDiamondPerformance.ts, 32, 1))
+>I7 : Symbol(I7, Decl(interfaceExtendsDiamondPerformance.ts, 28, 1))
+
+    p15_0: number;
+>p15_0 : Symbol(I15.p15_0, Decl(interfaceExtendsDiamondPerformance.ts, 62, 59))
+}
+
+interface I16 extends I15, I14, I13, I12, I11, I10, I9, I8 {
+>I16 : Symbol(I16, Decl(interfaceExtendsDiamondPerformance.ts, 64, 1))
+>I15 : Symbol(I15, Decl(interfaceExtendsDiamondPerformance.ts, 60, 1))
+>I14 : Symbol(I14, Decl(interfaceExtendsDiamondPerformance.ts, 56, 1))
+>I13 : Symbol(I13, Decl(interfaceExtendsDiamondPerformance.ts, 52, 1))
+>I12 : Symbol(I12, Decl(interfaceExtendsDiamondPerformance.ts, 48, 1))
+>I11 : Symbol(I11, Decl(interfaceExtendsDiamondPerformance.ts, 44, 1))
+>I10 : Symbol(I10, Decl(interfaceExtendsDiamondPerformance.ts, 40, 1))
+>I9 : Symbol(I9, Decl(interfaceExtendsDiamondPerformance.ts, 36, 1))
+>I8 : Symbol(I8, Decl(interfaceExtendsDiamondPerformance.ts, 32, 1))
+
+    p16_0: number;
+>p16_0 : Symbol(I16.p16_0, Decl(interfaceExtendsDiamondPerformance.ts, 66, 60))
+}
+
+interface I17 extends I16, I15, I14, I13, I12, I11, I10, I9 {
+>I17 : Symbol(I17, Decl(interfaceExtendsDiamondPerformance.ts, 68, 1))
+>I16 : Symbol(I16, Decl(interfaceExtendsDiamondPerformance.ts, 64, 1))
+>I15 : Symbol(I15, Decl(interfaceExtendsDiamondPerformance.ts, 60, 1))
+>I14 : Symbol(I14, Decl(interfaceExtendsDiamondPerformance.ts, 56, 1))
+>I13 : Symbol(I13, Decl(interfaceExtendsDiamondPerformance.ts, 52, 1))
+>I12 : Symbol(I12, Decl(interfaceExtendsDiamondPerformance.ts, 48, 1))
+>I11 : Symbol(I11, Decl(interfaceExtendsDiamondPerformance.ts, 44, 1))
+>I10 : Symbol(I10, Decl(interfaceExtendsDiamondPerformance.ts, 40, 1))
+>I9 : Symbol(I9, Decl(interfaceExtendsDiamondPerformance.ts, 36, 1))
+
+    p17_0: number;
+>p17_0 : Symbol(I17.p17_0, Decl(interfaceExtendsDiamondPerformance.ts, 70, 61))
+}
+
+interface I18 extends I17, I16, I15, I14, I13, I12, I11, I10 {
+>I18 : Symbol(I18, Decl(interfaceExtendsDiamondPerformance.ts, 72, 1))
+>I17 : Symbol(I17, Decl(interfaceExtendsDiamondPerformance.ts, 68, 1))
+>I16 : Symbol(I16, Decl(interfaceExtendsDiamondPerformance.ts, 64, 1))
+>I15 : Symbol(I15, Decl(interfaceExtendsDiamondPerformance.ts, 60, 1))
+>I14 : Symbol(I14, Decl(interfaceExtendsDiamondPerformance.ts, 56, 1))
+>I13 : Symbol(I13, Decl(interfaceExtendsDiamondPerformance.ts, 52, 1))
+>I12 : Symbol(I12, Decl(interfaceExtendsDiamondPerformance.ts, 48, 1))
+>I11 : Symbol(I11, Decl(interfaceExtendsDiamondPerformance.ts, 44, 1))
+>I10 : Symbol(I10, Decl(interfaceExtendsDiamondPerformance.ts, 40, 1))
+
+    p18_0: number;
+>p18_0 : Symbol(I18.p18_0, Decl(interfaceExtendsDiamondPerformance.ts, 74, 62))
+}
+
+interface I19 extends I18, I17, I16, I15, I14, I13, I12, I11 {
+>I19 : Symbol(I19, Decl(interfaceExtendsDiamondPerformance.ts, 76, 1))
+>I18 : Symbol(I18, Decl(interfaceExtendsDiamondPerformance.ts, 72, 1))
+>I17 : Symbol(I17, Decl(interfaceExtendsDiamondPerformance.ts, 68, 1))
+>I16 : Symbol(I16, Decl(interfaceExtendsDiamondPerformance.ts, 64, 1))
+>I15 : Symbol(I15, Decl(interfaceExtendsDiamondPerformance.ts, 60, 1))
+>I14 : Symbol(I14, Decl(interfaceExtendsDiamondPerformance.ts, 56, 1))
+>I13 : Symbol(I13, Decl(interfaceExtendsDiamondPerformance.ts, 52, 1))
+>I12 : Symbol(I12, Decl(interfaceExtendsDiamondPerformance.ts, 48, 1))
+>I11 : Symbol(I11, Decl(interfaceExtendsDiamondPerformance.ts, 44, 1))
+
+    p19_0: number;
+>p19_0 : Symbol(I19.p19_0, Decl(interfaceExtendsDiamondPerformance.ts, 78, 62))
+}
+
+interface I20 extends I19, I18, I17, I16, I15, I14, I13, I12 {
+>I20 : Symbol(I20, Decl(interfaceExtendsDiamondPerformance.ts, 80, 1))
+>I19 : Symbol(I19, Decl(interfaceExtendsDiamondPerformance.ts, 76, 1))
+>I18 : Symbol(I18, Decl(interfaceExtendsDiamondPerformance.ts, 72, 1))
+>I17 : Symbol(I17, Decl(interfaceExtendsDiamondPerformance.ts, 68, 1))
+>I16 : Symbol(I16, Decl(interfaceExtendsDiamondPerformance.ts, 64, 1))
+>I15 : Symbol(I15, Decl(interfaceExtendsDiamondPerformance.ts, 60, 1))
+>I14 : Symbol(I14, Decl(interfaceExtendsDiamondPerformance.ts, 56, 1))
+>I13 : Symbol(I13, Decl(interfaceExtendsDiamondPerformance.ts, 52, 1))
+>I12 : Symbol(I12, Decl(interfaceExtendsDiamondPerformance.ts, 48, 1))
+
+    p20_0: number;
+>p20_0 : Symbol(I20.p20_0, Decl(interfaceExtendsDiamondPerformance.ts, 82, 62))
+}
+
+interface I21 extends I20, I19, I18, I17, I16, I15, I14, I13 {
+>I21 : Symbol(I21, Decl(interfaceExtendsDiamondPerformance.ts, 84, 1))
+>I20 : Symbol(I20, Decl(interfaceExtendsDiamondPerformance.ts, 80, 1))
+>I19 : Symbol(I19, Decl(interfaceExtendsDiamondPerformance.ts, 76, 1))
+>I18 : Symbol(I18, Decl(interfaceExtendsDiamondPerformance.ts, 72, 1))
+>I17 : Symbol(I17, Decl(interfaceExtendsDiamondPerformance.ts, 68, 1))
+>I16 : Symbol(I16, Decl(interfaceExtendsDiamondPerformance.ts, 64, 1))
+>I15 : Symbol(I15, Decl(interfaceExtendsDiamondPerformance.ts, 60, 1))
+>I14 : Symbol(I14, Decl(interfaceExtendsDiamondPerformance.ts, 56, 1))
+>I13 : Symbol(I13, Decl(interfaceExtendsDiamondPerformance.ts, 52, 1))
+
+    p21_0: number;
+>p21_0 : Symbol(I21.p21_0, Decl(interfaceExtendsDiamondPerformance.ts, 86, 62))
+}
+
+interface I22 extends I21, I20, I19, I18, I17, I16, I15, I14 {
+>I22 : Symbol(I22, Decl(interfaceExtendsDiamondPerformance.ts, 88, 1))
+>I21 : Symbol(I21, Decl(interfaceExtendsDiamondPerformance.ts, 84, 1))
+>I20 : Symbol(I20, Decl(interfaceExtendsDiamondPerformance.ts, 80, 1))
+>I19 : Symbol(I19, Decl(interfaceExtendsDiamondPerformance.ts, 76, 1))
+>I18 : Symbol(I18, Decl(interfaceExtendsDiamondPerformance.ts, 72, 1))
+>I17 : Symbol(I17, Decl(interfaceExtendsDiamondPerformance.ts, 68, 1))
+>I16 : Symbol(I16, Decl(interfaceExtendsDiamondPerformance.ts, 64, 1))
+>I15 : Symbol(I15, Decl(interfaceExtendsDiamondPerformance.ts, 60, 1))
+>I14 : Symbol(I14, Decl(interfaceExtendsDiamondPerformance.ts, 56, 1))
+
+    p22_0: number;
+>p22_0 : Symbol(I22.p22_0, Decl(interfaceExtendsDiamondPerformance.ts, 90, 62))
+}
+
+interface I23 extends I22, I21, I20, I19, I18, I17, I16, I15 {
+>I23 : Symbol(I23, Decl(interfaceExtendsDiamondPerformance.ts, 92, 1))
+>I22 : Symbol(I22, Decl(interfaceExtendsDiamondPerformance.ts, 88, 1))
+>I21 : Symbol(I21, Decl(interfaceExtendsDiamondPerformance.ts, 84, 1))
+>I20 : Symbol(I20, Decl(interfaceExtendsDiamondPerformance.ts, 80, 1))
+>I19 : Symbol(I19, Decl(interfaceExtendsDiamondPerformance.ts, 76, 1))
+>I18 : Symbol(I18, Decl(interfaceExtendsDiamondPerformance.ts, 72, 1))
+>I17 : Symbol(I17, Decl(interfaceExtendsDiamondPerformance.ts, 68, 1))
+>I16 : Symbol(I16, Decl(interfaceExtendsDiamondPerformance.ts, 64, 1))
+>I15 : Symbol(I15, Decl(interfaceExtendsDiamondPerformance.ts, 60, 1))
+
+    p23_0: number;
+>p23_0 : Symbol(I23.p23_0, Decl(interfaceExtendsDiamondPerformance.ts, 94, 62))
+}
+
+interface I24 extends I23, I22, I21, I20, I19, I18, I17, I16 {
+>I24 : Symbol(I24, Decl(interfaceExtendsDiamondPerformance.ts, 96, 1))
+>I23 : Symbol(I23, Decl(interfaceExtendsDiamondPerformance.ts, 92, 1))
+>I22 : Symbol(I22, Decl(interfaceExtendsDiamondPerformance.ts, 88, 1))
+>I21 : Symbol(I21, Decl(interfaceExtendsDiamondPerformance.ts, 84, 1))
+>I20 : Symbol(I20, Decl(interfaceExtendsDiamondPerformance.ts, 80, 1))
+>I19 : Symbol(I19, Decl(interfaceExtendsDiamondPerformance.ts, 76, 1))
+>I18 : Symbol(I18, Decl(interfaceExtendsDiamondPerformance.ts, 72, 1))
+>I17 : Symbol(I17, Decl(interfaceExtendsDiamondPerformance.ts, 68, 1))
+>I16 : Symbol(I16, Decl(interfaceExtendsDiamondPerformance.ts, 64, 1))
+
+    p24_0: number;
+>p24_0 : Symbol(I24.p24_0, Decl(interfaceExtendsDiamondPerformance.ts, 98, 62))
+}
+
+interface I25 extends I24, I23, I22, I21, I20, I19, I18, I17 {
+>I25 : Symbol(I25, Decl(interfaceExtendsDiamondPerformance.ts, 100, 1))
+>I24 : Symbol(I24, Decl(interfaceExtendsDiamondPerformance.ts, 96, 1))
+>I23 : Symbol(I23, Decl(interfaceExtendsDiamondPerformance.ts, 92, 1))
+>I22 : Symbol(I22, Decl(interfaceExtendsDiamondPerformance.ts, 88, 1))
+>I21 : Symbol(I21, Decl(interfaceExtendsDiamondPerformance.ts, 84, 1))
+>I20 : Symbol(I20, Decl(interfaceExtendsDiamondPerformance.ts, 80, 1))
+>I19 : Symbol(I19, Decl(interfaceExtendsDiamondPerformance.ts, 76, 1))
+>I18 : Symbol(I18, Decl(interfaceExtendsDiamondPerformance.ts, 72, 1))
+>I17 : Symbol(I17, Decl(interfaceExtendsDiamondPerformance.ts, 68, 1))
+
+    p25_0: number;
+>p25_0 : Symbol(I25.p25_0, Decl(interfaceExtendsDiamondPerformance.ts, 102, 62))
+}
+
+interface I26 extends I25, I24, I23, I22, I21, I20, I19, I18 {
+>I26 : Symbol(I26, Decl(interfaceExtendsDiamondPerformance.ts, 104, 1))
+>I25 : Symbol(I25, Decl(interfaceExtendsDiamondPerformance.ts, 100, 1))
+>I24 : Symbol(I24, Decl(interfaceExtendsDiamondPerformance.ts, 96, 1))
+>I23 : Symbol(I23, Decl(interfaceExtendsDiamondPerformance.ts, 92, 1))
+>I22 : Symbol(I22, Decl(interfaceExtendsDiamondPerformance.ts, 88, 1))
+>I21 : Symbol(I21, Decl(interfaceExtendsDiamondPerformance.ts, 84, 1))
+>I20 : Symbol(I20, Decl(interfaceExtendsDiamondPerformance.ts, 80, 1))
+>I19 : Symbol(I19, Decl(interfaceExtendsDiamondPerformance.ts, 76, 1))
+>I18 : Symbol(I18, Decl(interfaceExtendsDiamondPerformance.ts, 72, 1))
+
+    p26_0: number;
+>p26_0 : Symbol(I26.p26_0, Decl(interfaceExtendsDiamondPerformance.ts, 106, 62))
+}
+
+interface I27 extends I26, I25, I24, I23, I22, I21, I20, I19 {
+>I27 : Symbol(I27, Decl(interfaceExtendsDiamondPerformance.ts, 108, 1))
+>I26 : Symbol(I26, Decl(interfaceExtendsDiamondPerformance.ts, 104, 1))
+>I25 : Symbol(I25, Decl(interfaceExtendsDiamondPerformance.ts, 100, 1))
+>I24 : Symbol(I24, Decl(interfaceExtendsDiamondPerformance.ts, 96, 1))
+>I23 : Symbol(I23, Decl(interfaceExtendsDiamondPerformance.ts, 92, 1))
+>I22 : Symbol(I22, Decl(interfaceExtendsDiamondPerformance.ts, 88, 1))
+>I21 : Symbol(I21, Decl(interfaceExtendsDiamondPerformance.ts, 84, 1))
+>I20 : Symbol(I20, Decl(interfaceExtendsDiamondPerformance.ts, 80, 1))
+>I19 : Symbol(I19, Decl(interfaceExtendsDiamondPerformance.ts, 76, 1))
+
+    p27_0: number;
+>p27_0 : Symbol(I27.p27_0, Decl(interfaceExtendsDiamondPerformance.ts, 110, 62))
+}
+
+interface I28 extends I27, I26, I25, I24, I23, I22, I21, I20 {
+>I28 : Symbol(I28, Decl(interfaceExtendsDiamondPerformance.ts, 112, 1))
+>I27 : Symbol(I27, Decl(interfaceExtendsDiamondPerformance.ts, 108, 1))
+>I26 : Symbol(I26, Decl(interfaceExtendsDiamondPerformance.ts, 104, 1))
+>I25 : Symbol(I25, Decl(interfaceExtendsDiamondPerformance.ts, 100, 1))
+>I24 : Symbol(I24, Decl(interfaceExtendsDiamondPerformance.ts, 96, 1))
+>I23 : Symbol(I23, Decl(interfaceExtendsDiamondPerformance.ts, 92, 1))
+>I22 : Symbol(I22, Decl(interfaceExtendsDiamondPerformance.ts, 88, 1))
+>I21 : Symbol(I21, Decl(interfaceExtendsDiamondPerformance.ts, 84, 1))
+>I20 : Symbol(I20, Decl(interfaceExtendsDiamondPerformance.ts, 80, 1))
+
+    p28_0: number;
+>p28_0 : Symbol(I28.p28_0, Decl(interfaceExtendsDiamondPerformance.ts, 114, 62))
+}
+
+interface I29 extends I28, I27, I26, I25, I24, I23, I22, I21 {
+>I29 : Symbol(I29, Decl(interfaceExtendsDiamondPerformance.ts, 116, 1))
+>I28 : Symbol(I28, Decl(interfaceExtendsDiamondPerformance.ts, 112, 1))
+>I27 : Symbol(I27, Decl(interfaceExtendsDiamondPerformance.ts, 108, 1))
+>I26 : Symbol(I26, Decl(interfaceExtendsDiamondPerformance.ts, 104, 1))
+>I25 : Symbol(I25, Decl(interfaceExtendsDiamondPerformance.ts, 100, 1))
+>I24 : Symbol(I24, Decl(interfaceExtendsDiamondPerformance.ts, 96, 1))
+>I23 : Symbol(I23, Decl(interfaceExtendsDiamondPerformance.ts, 92, 1))
+>I22 : Symbol(I22, Decl(interfaceExtendsDiamondPerformance.ts, 88, 1))
+>I21 : Symbol(I21, Decl(interfaceExtendsDiamondPerformance.ts, 84, 1))
+
+    p29_0: number;
+>p29_0 : Symbol(I29.p29_0, Decl(interfaceExtendsDiamondPerformance.ts, 118, 62))
+}
+
+interface I30 extends I29, I28, I27, I26, I25, I24, I23, I22 {
+>I30 : Symbol(I30, Decl(interfaceExtendsDiamondPerformance.ts, 120, 1))
+>I29 : Symbol(I29, Decl(interfaceExtendsDiamondPerformance.ts, 116, 1))
+>I28 : Symbol(I28, Decl(interfaceExtendsDiamondPerformance.ts, 112, 1))
+>I27 : Symbol(I27, Decl(interfaceExtendsDiamondPerformance.ts, 108, 1))
+>I26 : Symbol(I26, Decl(interfaceExtendsDiamondPerformance.ts, 104, 1))
+>I25 : Symbol(I25, Decl(interfaceExtendsDiamondPerformance.ts, 100, 1))
+>I24 : Symbol(I24, Decl(interfaceExtendsDiamondPerformance.ts, 96, 1))
+>I23 : Symbol(I23, Decl(interfaceExtendsDiamondPerformance.ts, 92, 1))
+>I22 : Symbol(I22, Decl(interfaceExtendsDiamondPerformance.ts, 88, 1))
+
+    p30_0: number;
+>p30_0 : Symbol(I30.p30_0, Decl(interfaceExtendsDiamondPerformance.ts, 122, 62))
+}
+
+interface I31 extends I30, I29, I28, I27, I26, I25, I24, I23 {
+>I31 : Symbol(I31, Decl(interfaceExtendsDiamondPerformance.ts, 124, 1))
+>I30 : Symbol(I30, Decl(interfaceExtendsDiamondPerformance.ts, 120, 1))
+>I29 : Symbol(I29, Decl(interfaceExtendsDiamondPerformance.ts, 116, 1))
+>I28 : Symbol(I28, Decl(interfaceExtendsDiamondPerformance.ts, 112, 1))
+>I27 : Symbol(I27, Decl(interfaceExtendsDiamondPerformance.ts, 108, 1))
+>I26 : Symbol(I26, Decl(interfaceExtendsDiamondPerformance.ts, 104, 1))
+>I25 : Symbol(I25, Decl(interfaceExtendsDiamondPerformance.ts, 100, 1))
+>I24 : Symbol(I24, Decl(interfaceExtendsDiamondPerformance.ts, 96, 1))
+>I23 : Symbol(I23, Decl(interfaceExtendsDiamondPerformance.ts, 92, 1))
+
+    p31_0: number;
+>p31_0 : Symbol(I31.p31_0, Decl(interfaceExtendsDiamondPerformance.ts, 126, 62))
+}
+
+declare const value: I31;
+>value : Symbol(value, Decl(interfaceExtendsDiamondPerformance.ts, 130, 13))
+>I31 : Symbol(I31, Decl(interfaceExtendsDiamondPerformance.ts, 124, 1))
+
+value.p0_0;
+>value.p0_0 : Symbol(I0.p0_0, Decl(interfaceExtendsDiamondPerformance.ts, 2, 14))
+>value : Symbol(value, Decl(interfaceExtendsDiamondPerformance.ts, 130, 13))
+>p0_0 : Symbol(I0.p0_0, Decl(interfaceExtendsDiamondPerformance.ts, 2, 14))
+

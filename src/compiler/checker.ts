@@ -13010,13 +13010,30 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
 
     // TODO: GH#18217 If `checkBase` is undefined, we should not call this because this will always return false.
     function hasBaseType(type: Type, checkBase: Type | undefined) {
+        if (!checkBase) {
+            return false;
+        }
+
+        const seen = new Set<Type>();
+
         return check(type);
         function check(type: Type): boolean {
             if (getObjectFlags(type) & (ObjectFlags.ClassOrInterface | ObjectFlags.Reference)) {
                 const target = getTargetType(type) as InterfaceType;
-                return target === checkBase || some(getBaseTypes(target), check);
+                if (target === checkBase) {
+                    return true;
+                }
+                if (seen.has(target)) {
+                    return false;
+                }
+                seen.add(target);
+                return some(getBaseTypes(target), check);
             }
             else if (type.flags & TypeFlags.Intersection) {
+                if (seen.has(type)) {
+                    return false;
+                }
+                seen.add(type);
                 return some((type as IntersectionType).types, check);
             }
             return false;
