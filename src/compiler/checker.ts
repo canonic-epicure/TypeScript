@@ -15714,7 +15714,7 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
             else if (prop.valueDeclaration && prop.valueDeclaration !== firstValueDeclaration) {
                 hasNonUniformValueDeclaration = true;
             }
-            declarations = addRange(declarations, prop.declarations);
+            declarations = addRangeUnique(declarations, prop.declarations);
             const type = getTypeOfSymbol(prop);
             if (!firstType) {
                 firstType = type;
@@ -15849,6 +15849,15 @@ export function createTypeChecker(host: TypeCheckerHost): TypeChecker {
             (reduced as UnionType).resolvedReducedType = reduced;
         }
         return reduced;
+    }
+
+    function addRangeUnique<T>(to: T[] | undefined, from: readonly T[] | undefined) {
+        if (from) {
+            for (const element of from) {
+                to = appendIfUnique(to, element);
+            }
+        }
+        return to;
     }
 
     function isNeverReducedProperty(prop: Symbol) {
